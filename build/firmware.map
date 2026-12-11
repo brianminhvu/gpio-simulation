@@ -1,0 +1,106 @@
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x0000000000000000 0x0000000000400000 xr
+RAM              0x0000000020000000 0x0000000000400000 xrw
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+LOAD /tmp/ccVAFijz.o
+LOAD /tmp/ccNR8nuL.o
+                0x0000000020400000                _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x0000000000000000        0x8
+ *(.isr_vector)
+ .isr_vector    0x0000000000000000        0x8 /tmp/ccNR8nuL.o
+                0x0000000000000000                vector_table
+
+.text           0x0000000000000008      0x150
+ *(.text*)
+ .text          0x0000000000000008       0xdc /tmp/ccVAFijz.o
+                0x0000000000000008                semihosting_write
+                0x0000000000000020                delay
+                0x0000000000000042                led_set
+                0x0000000000000064                main
+ .text          0x00000000000000e4        0xc /tmp/ccNR8nuL.o
+                0x00000000000000e4                Reset_Handler
+ *(.rodata*)
+ .rodata        0x00000000000000f0       0x67 /tmp/ccVAFijz.o
+                0x0000000000000158                . = ALIGN (0x4)
+ *fill*         0x0000000000000157        0x1 
+
+.glue_7         0x0000000000000158        0x0
+ .glue_7        0x0000000000000158        0x0 linker stubs
+
+.glue_7t        0x0000000000000158        0x0
+ .glue_7t       0x0000000000000158        0x0 linker stubs
+
+.vfp11_veneer   0x0000000000000158        0x0
+ .vfp11_veneer  0x0000000000000158        0x0 linker stubs
+
+.v4_bx          0x0000000000000158        0x0
+ .v4_bx         0x0000000000000158        0x0 linker stubs
+
+.iplt           0x0000000000000158        0x0
+ .iplt          0x0000000000000158        0x0 /tmp/ccVAFijz.o
+
+.rel.dyn        0x0000000000000158        0x0
+ .rel.iplt      0x0000000000000158        0x0 /tmp/ccVAFijz.o
+
+.data           0x0000000020000000        0x0 load address 0x0000000000000158
+ *(.data*)
+ .data          0x0000000020000000        0x0 /tmp/ccVAFijz.o
+ .data          0x0000000020000000        0x0 /tmp/ccNR8nuL.o
+
+.igot.plt       0x0000000020000000        0x0 load address 0x0000000000000158
+ .igot.plt      0x0000000020000000        0x0 /tmp/ccVAFijz.o
+
+.bss            0x0000000020000000        0x0 load address 0x0000000000000158
+ *(.bss*)
+ .bss           0x0000000020000000        0x0 /tmp/ccVAFijz.o
+ .bss           0x0000000020000000        0x0 /tmp/ccNR8nuL.o
+ *(COMMON)
+OUTPUT(build/firmware.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x0000000000000000      0x201
+ .debug_info    0x0000000000000000      0x133 /tmp/ccVAFijz.o
+ .debug_info    0x0000000000000133       0xce /tmp/ccNR8nuL.o
+
+.debug_abbrev   0x0000000000000000      0x13c
+ .debug_abbrev  0x0000000000000000       0xaa /tmp/ccVAFijz.o
+ .debug_abbrev  0x00000000000000aa       0x92 /tmp/ccNR8nuL.o
+
+.debug_aranges  0x0000000000000000       0x40
+ .debug_aranges
+                0x0000000000000000       0x20 /tmp/ccVAFijz.o
+ .debug_aranges
+                0x0000000000000020       0x20 /tmp/ccNR8nuL.o
+
+.debug_line     0x0000000000000000      0x136
+ .debug_line    0x0000000000000000       0xb3 /tmp/ccVAFijz.o
+ .debug_line    0x00000000000000b3       0x83 /tmp/ccNR8nuL.o
+
+.debug_str      0x0000000000000000      0x198
+ .debug_str     0x0000000000000000      0x159 /tmp/ccVAFijz.o
+                                        0x192 (size before relaxing)
+ .debug_str     0x0000000000000159       0x3f /tmp/ccNR8nuL.o
+                                        0x175 (size before relaxing)
+
+.comment        0x0000000000000000       0x33
+ .comment       0x0000000000000000       0x33 /tmp/ccVAFijz.o
+                                         0x34 (size before relaxing)
+ .comment       0x0000000000000033       0x34 /tmp/ccNR8nuL.o
+
+.ARM.attributes
+                0x0000000000000000       0x2d
+ .ARM.attributes
+                0x0000000000000000       0x2d /tmp/ccVAFijz.o
+ .ARM.attributes
+                0x000000000000002d       0x2d /tmp/ccNR8nuL.o
+
+.debug_frame    0x0000000000000000       0xd0
+ .debug_frame   0x0000000000000000       0xa4 /tmp/ccVAFijz.o
+ .debug_frame   0x00000000000000a4       0x2c /tmp/ccNR8nuL.o
